@@ -6,8 +6,12 @@ using LmsLinq.Models;
 var db = LmsDb.CreateSeeded(seed: 42);
 
 
-var fair = db.StudentList
 
+// Q04
+var instructors = db.InstructorList
+    .Where(instructor => instructor.Department.Code == "SE")
+    .OrderBy(instructor => instructor.HireDate)
+    .Take(5);
 
-
-
+foreach (var instructor in instructors)
+    Console.WriteLine($"{instructor.HireDate.ToString("yyyy-MM-dd")} {instructor.User.FirstName} {instructor.User.LastName} , {instructor.AcademicTitle}");

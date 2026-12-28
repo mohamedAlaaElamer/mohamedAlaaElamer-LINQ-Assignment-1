@@ -1,6 +1,6 @@
 namespace LmsLinq.Models;
 
-public sealed class InstructorProfile
+public sealed class     InstructorProfile
 {
     public long Id { get; set; }
     public long UserId { get; set; }
