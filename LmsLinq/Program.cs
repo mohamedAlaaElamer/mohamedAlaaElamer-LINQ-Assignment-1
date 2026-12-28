@@ -24,6 +24,7 @@ var emptySections = db.SectionList
 
 foreach (var section in emptySections)
 {
-    Console.WriteLine($"{section.SectionCode} {section.Course.Title} ({section.Capacity})");
+    Console.WriteLine($"{section.SectionCode} {section.Course.Title} (capacity {section.Capacity})");
 }
+
 
