@@ -15,3 +15,15 @@ var instructors = db.InstructorList
 
 foreach (var instructor in instructors)
     Console.WriteLine($"{instructor.HireDate.ToString("yyyy-MM-dd")} {instructor.User.FirstName} {instructor.User.LastName} , {instructor.AcademicTitle}");
+
+Console.WriteLine("--------------------------------------------");
+
+// Q03
+var emptySections = db.SectionList
+    .Where(section => section.Enrollments.Count == 0 && section.Term.TermCode == "2026-SPRING");
+
+foreach (var section in emptySections)
+{
+    Console.WriteLine($"{section.SectionCode} {section.Course.Title} ({section.Capacity})");
+}
+
