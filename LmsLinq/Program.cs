@@ -51,3 +51,20 @@ foreach (var course in courses)
 }
 
 Console.WriteLine("--------------------------------------------");
+
+// Q11
+
+int page = 2 , size = 10;
+
+var names = db.EnrollmentList
+    .Where(enrollment => enrollment.EnrollmentStatus.Name == "Enrolled" && enrollment.Section.SectionCode == "CS101-T6-S1")
+    .OrderBy(enrollment => enrollment.Student.User.LastName)
+    .ThenBy(enrollment => enrollment.Student.User.FirstName)
+    .Select(enrollment => $"{enrollment.Student.User.LastName}, {enrollment.Student.User.FirstName}")
+    .Skip((page - 1) * size)
+    .Take(size)
+    .ToList();
+
+Console.WriteLine(string.Join(" | ", names));
+
+Console.WriteLine("--------------------------------------------");
