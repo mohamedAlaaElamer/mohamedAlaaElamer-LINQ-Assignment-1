@@ -1,9 +1,21 @@
 ﻿using LmsLinq;
 using LmsLinq.Data;
 using LmsLinq.Models;
+using System.Windows.Markup;
 
 // Pure C# (.NET 10) in-memory LMS — practice LINQ against real-shaped data.
 var db = LmsDb.CreateSeeded(seed: 42);
+
+// Q03
+var emptySections = db.SectionList
+    .Where(section => section.Enrollments.Count == 0 && section.Term.TermCode == "2026-SPRING");
+
+foreach (var section in emptySections)
+{
+    Console.WriteLine($"{section.SectionCode} {section.Course.Title} (capacity {section.Capacity})");
+}
+
+Console.WriteLine("--------------------------------------------");
 
 
 
@@ -18,13 +30,24 @@ foreach (var instructor in instructors)
 
 Console.WriteLine("--------------------------------------------");
 
-// Q03
-var emptySections = db.SectionList
-    .Where(section => section.Enrollments.Count == 0 && section.Term.TermCode == "2026-SPRING");
+// Q09
 
-foreach (var section in emptySections)
+var keyword = "data";
+
+List<object> results = [
+    .. db.CourseList.Where(course => course.Title.Contains(keyword, StringComparison.OrdinalIgnoreCase)),
+    .. db.ProgramList.Where(program => program.Name.Contains(keyword, StringComparison.OrdinalIgnoreCase)),
+    .. db.DepartmentList.Where(department => department.Name.Contains(keyword, StringComparison.OrdinalIgnoreCase)),
+
+    ];
+
+var courses = results.OfType<Course>();
+
+Console.WriteLine($"{results.Count} results; Courses tab:");
+
+foreach (var course in courses)
 {
-    Console.WriteLine($"{section.SectionCode} {section.Course.Title} (capacity {section.Capacity})");
+    Console.WriteLine($"{course.Code} {course.Title}");
 }
 
-
+Console.WriteLine("--------------------------------------------");
