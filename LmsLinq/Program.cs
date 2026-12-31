@@ -30,6 +30,22 @@ foreach (var instructor in instructors)
 
 Console.WriteLine("--------------------------------------------");
 
+// Q05
+var weekOrder = "SMTWRF";
+
+var weekClasses = db.EnrollmentList
+    .Where(enrollment => enrollment.Student.StudentNumber == "S202500108"
+    && enrollment.Section.Term.TermCode == "2026-SPRING"
+    && enrollment.EnrollmentStatus.Name == "Enrolled")
+    .SelectMany(enrollment => enrollment.Section.MeetingSlots)
+    .OrderBy(slot => weekOrder.IndexOf(slot.DayCode))
+    .ThenBy(slot => slot.StartTime);
+
+foreach (var slot in weekClasses)
+    Console.WriteLine($"{slot.DayCode} {slot.StartTime.ToString("hh:mm")}-{slot.EndTime.ToString("hh:mm")} {slot.Section.Course.Code} {slot.Section.Course.Title} @ {slot.Section.Location}");
+
+Console.WriteLine("--------------------------------------------");
+
 // Q09
 
 var keyword = "data";
