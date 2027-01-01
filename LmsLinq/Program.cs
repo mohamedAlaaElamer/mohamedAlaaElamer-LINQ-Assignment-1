@@ -96,5 +96,5 @@ var unpaidInvoices = db.InvoiceList
 
 foreach (var emailGroup in unpaidInvoices)
 {
-    Console.WriteLine($"batch of 100: {emailGroup[0]} .. {emailGroup[^1]}");
+    Console.WriteLine($"batch of {emailGroup.Length}: {emailGroup[0]} .. {emailGroup[^1]}");
 }
