@@ -84,3 +84,17 @@ var names = db.EnrollmentList
 Console.WriteLine(string.Join(" | ", names));
 
 Console.WriteLine("--------------------------------------------");
+
+// Q13
+
+var unpaidInvoices = db.InvoiceList
+    .Where(invoice => invoice.PaidAmount < invoice.TotalAmount)
+    .Select(invoice => invoice.Student.User.Email)
+    .Distinct()
+    .OrderBy(email => email)
+    .Chunk(100);
+
+foreach (var emailGroup in unpaidInvoices)
+{
+    Console.WriteLine($"batch of 100: {emailGroup[0]} .. {emailGroup[^1]}");
+}
